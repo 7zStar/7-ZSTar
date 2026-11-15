@@ -116,8 +116,8 @@ Once the hashes match and you are happy with where the file came from:
 - **`.msi`** - start it as usual. If SmartScreen stops it, choose the option to
   run it anyway ("Run anyway" on an English-language Windows). The warning
   window may need to be expanded first: on the Windows 10 machine tested, it
-  offered only a button not to run the file until the link under its message
-  was clicked. The all-users `.msi` then asks for administrator approval like
+  offered only a button not to run the file until the "More info" link under
+  its message was clicked. The all-users `.msi` then asks for administrator approval like
   any other installer.
 - **`.zip`** - extract it and start `7zFM.exe` or `7z.exe` from the folder. The
   programs inside are unsigned as well, so Windows may show the same warning the
@@ -140,15 +140,14 @@ What happened when 7-ZSTar 26.05.1 was tried on Windows 11 Pro 25H2 (build
 26200.8037) with Smart App Control turned on:
 
 - **The `.msi` installers were blocked**, the all-users one and the per-user one
-  alike. On a Traditional Chinese Windows, Windows Installer said
-  「系統禁用此安裝。請連絡系統管理員。」, and a Windows Security notification said
-  that Smart App Control had blocked the file because Windows could not tell who
-  published it and it is not an app Windows knows. There was no option to
-  continue, and `msiexec /i ... /qn` returned error 1625. That message is
-  Windows Installer's string 1625; on an English-language Windows the same
-  string reads "The system administrator has set policies to prevent this
-  installation." (read from Windows Installer's English resources, not seen on
-  screen).
+  alike. Windows Installer showed its message 1625, which on an
+  English-language Windows reads "The system administrator has set policies to
+  prevent this installation." For some display languages Windows has no
+  translation of this message and shows it in the language Windows was
+  installed in. A Windows Security notification said that Smart App Control
+  had blocked the file because Windows could not tell who published it and it
+  is not an app Windows knows. There was no option to continue, and
+  `msiexec /i ... /qn` returned error 1625.
 - **A program from the `.zip` ran.** `7zFM.exe`, extracted from the portable
   `.zip`, started normally in the same test. Whether Windows lets an unsigned
   program run is its own judgement of that file, so this may be different on
@@ -159,8 +158,8 @@ What happened when 7-ZSTar 26.05.1 was tried on Windows 11 Pro 25H2 (build
 
 So on a PC where Smart App Control is on, **the installers cannot be installed**,
 and checking `SHA256SUMS` does not change that. What does is turning Smart App
-Control off in the Windows Security app's Smart App Control settings (on the
-Traditional Chinese Windows tested: Windows 安全性, 應用程式與瀏覽器控制, 智慧型應用程式控制設定).
+Control off in Windows Security > App & browser control > Smart App Control
+settings.
 In the test, choosing the off option took effect at once with no restart, and
 the installers then installed. This is a setting for the whole PC and nothing
 here asks you to change it: it is yours to decide, or your administrator's on a

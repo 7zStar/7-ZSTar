@@ -46,7 +46,7 @@ Most people want the all-users x64 `.msi` from [Releases](https://github.com/7zS
 
 Each also comes for x86 and arm64; pick the one that matches your Windows. On 64-bit Windows the x86 packages may have no right-click menu, and the arm64 builds haven't been tried on real hardware yet. 7-ZSTar installs alongside official 7-Zip without affecting it.
 
-**Windows may warn you the first time.** The files aren't code-signed, so SmartScreen may stop them ("Windows protected your PC"; you may need to expand the warning to see *Run anyway*), and on Windows 11 with Smart App Control turned on, the `.msi` is blocked outright. Every release has a `SHA256SUMS` file to check your download against. [INSTALL.md](docs/INSTALL.md#unsigned-packages-smartscreen-and-smart-app-control) explains how, and what to do about Smart App Control.
+**Windows may warn you the first time.** The files aren't code-signed, so SmartScreen may stop them ("Windows protected your PC"; you may need to click *More info* to see *Run anyway*), and on Windows 11 with Smart App Control turned on, the `.msi` is blocked outright. Every release has a `SHA256SUMS` file to check your download against. [INSTALL.md](docs/INSTALL.md#unsigned-packages-smartscreen-and-smart-app-control) explains how, and what to do about Smart App Control.
 
 **About the first-level menu:** on Windows 11, the all-users `.msi` adds a small package signed with a self-signed certificate and trusts that certificate; that is what Windows requires for the first level. Uninstalling removes both. If you'd rather not, install with `msiexec /i 7-ZSTar-<version>-<arch>.msi SPARSE=0`. The package is registered for the account that runs the installer; other accounts register it separately.
 
