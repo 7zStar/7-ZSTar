@@ -1,4 +1,4 @@
-<!-- synced-with: docs/INSTALL.md @ 8d159f1 -->
+<!-- synced-with: docs/INSTALL.md @ 039715e -->
 # Instalarea 7-ZSTar
 
 [English](../INSTALL.md) · [繁體中文](INSTALL.zh-Hant.md) · [简体中文](INSTALL.zh-Hans.md) · [Deutsch](INSTALL.de.md) · [Français](INSTALL.fr.md) · [Español](INSTALL.es.md) · [Português (Brasil)](INSTALL.pt-BR.md) · [日本語](INSTALL.ja.md) · [Tiếng Việt](INSTALL.vi.md) · [Русский](INSTALL.ru.md) · [한국어](INSTALL.ko.md) · [Italiano](INSTALL.it.md) · [Polski](INSTALL.pl.md) · [Türkçe](INSTALL.tr.md) · [Nederlands](INSTALL.nl.md) · [Українська](INSTALL.uk.md) · [Bahasa Indonesia](INSTALL.id.md) · [ไทย](INSTALL.th.md) · [Čeština](INSTALL.cs.md) · [Magyar](INSTALL.hu.md) · **Română** · [Svenska](INSTALL.sv.md) · [Ελληνικά](INSTALL.el.md) · [हिन्दी](INSTALL.hi.md) · [العربية](INSTALL.ar.md) · [فارسی](INSTALL.fa.md) · [עברית](INSTALL.he.md) · [Esperanto](INSTALL.eo.md)
@@ -61,9 +61,9 @@ cu fiecare versiune, dacă preferați să compilați: vedeți [build/README.md](
 După ce hash-urile se potrivesc și sunteți mulțumit de proveniența fișierului:
 
 - **`.msi`** - porniți-l ca de obicei. Dacă SmartScreen îl oprește, alegeți opțiunea de a-l rula
-  oricum („Executați oricum”; „Run anyway” într-un Windows în limba engleză). Poate fi nevoie să extindeți mai întâi
+  oricum (într-un Windows în limba română: „Executați oricum”). Poate fi nevoie să extindeți mai întâi
   fereastra de avertizare: pe mașina cu Windows 10 testată, aceasta oferea doar un buton
-  pentru a nu rula fișierul, până când se făcea clic pe linkul de sub mesajul ei. `.msi`-ul pentru toți utilizatorii
+  pentru a nu rula fișierul, până când se făcea clic pe linkul „Mai multe informații” de sub mesajul ei. `.msi`-ul pentru toți utilizatorii
   cere apoi aprobarea Administratorului, ca oricare alt program de instalare.
 - **`.zip`** - extrageți-l și porniți `7zFM.exe` sau `7z.exe` din folder. Programele
   din interior sunt și ele nesemnate, așa că Windows poate afișa același avertisment
@@ -85,14 +85,11 @@ Ce s-a întâmplat când 7-ZSTar 26.05.1 a fost încercat pe Windows 11 Pro 25H2
 26200.8037) cu Controlul inteligent al aplicațiilor activat:
 
 - **Programele de instalare `.msi` au fost blocate**, atât cel pentru toți utilizatorii, cât și cel pe utilizator.
-  Pe un Windows în chineză tradițională, Windows Installer a afișat
-  「系統禁用此安裝。請連絡系統管理員。」, iar o notificare Securitate Windows a spus
+  Windows Installer a afișat mesajul 1625, care pe un Windows în limba română este
+  „Administratorul de sistem a setat politici pentru a împiedica această instalare.” Unele limbi de afișare nu au o traducere a acestui mesaj, caz în care Windows îl afișează în limba în care a fost instalat. O notificare Securitate Windows a spus
   că Controlul inteligent al aplicațiilor a blocat fișierul, deoarece Windows nu a putut stabili cine
   l-a publicat și nu este o aplicație cunoscută de Windows. Nu exista nicio opțiune de
-  a continua, iar `msiexec /i ... /qn` a returnat eroarea 1625. Acel mesaj este șirul 1625
-  din Windows Installer; pe un Windows în limba engleză, același șir este „The system administrator has set policies to prevent this
-  installation.” (citit din resursele în limba engleză ale Windows Installer, nu văzut pe
-  ecran).
+  a continua, iar `msiexec /i ... /qn` a returnat eroarea 1625.
 - **Un program din `.zip` a rulat.** `7zFM.exe`, extras din `.zip`-ul portabil,
   a pornit normal în același test. Dacă Windows lasă un program nesemnat să ruleze
   este propria lui apreciere asupra fișierului respectiv, așa că pe PC-ul dumneavoastră rezultatul poate fi diferit.
@@ -102,7 +99,7 @@ Ce s-a întâmplat când 7-ZSTar 26.05.1 a fost încercat pe Windows 11 Pro 25H2
 
 Așadar, pe un PC cu Controlul inteligent al aplicațiilor activat, **programele de instalare nu pot fi instalate**,
 iar verificarea `SHA256SUMS` nu schimbă acest lucru. Ce schimbă lucrurile este dezactivarea Controlului inteligent al
-aplicațiilor în aplicația Securitate Windows, la „Setări Controlul inteligent al aplicațiilor” (pe Windows în chineză tradițională testat: Windows 安全性, 應用程式與瀏覽器控制, 智慧型應用程式控制設定).
+aplicațiilor la Securitate Windows > Control aplicații și browser > Setări Controlul inteligent al aplicațiilor.
 În test, alegerea opțiunii de dezactivare a avut efect imediat, fără repornire, iar
 programele de instalare s-au instalat apoi. Aceasta este o setare pentru întregul PC și nimic
 din cele de aici nu vă cere să o schimbați: decizia vă aparține dumneavoastră sau Administratorului dumneavoastră, pe un PC gestionat.

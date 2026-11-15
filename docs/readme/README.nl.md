@@ -1,4 +1,4 @@
-<!-- synced-with: README.md @ 8d159f1 -->
+<!-- synced-with: README.md @ 039715e -->
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../logo/wordmark-dark@3x.png">
   <img src="../logo/wordmark-light@3x.png" alt="7-ZSTar" width="230">
@@ -49,7 +49,7 @@ De meeste mensen willen de x64 `.msi` voor alle gebruikers van [Releases](https:
 
 Elk is er ook voor x86 en arm64; kies het pakket dat bij je Windows past. Op 64-bits Windows hebben de x86-pakketten mogelijk geen rechtsklikmenu, en de arm64-builds zijn nog niet op echte hardware geprobeerd. 7-ZSTar wordt naast het officiële 7-Zip geïnstalleerd, zonder dat te beïnvloeden.
 
-**Windows kan je de eerste keer waarschuwen.** De bestanden zijn niet ondertekend met een code-handtekening, dus SmartScreen kan ze tegenhouden (“Uw pc wordt beschermd”; mogelijk moet je de waarschuwing eerst uitvouwen om *Toch uitvoeren* te zien), en op Windows 11 met Smart App Control ingeschakeld wordt de `.msi` helemaal geblokkeerd. Elke release heeft een `SHA256SUMS`-bestand waarmee je je download kunt controleren. In de [installatiegids](../install/INSTALL.nl.md#niet-ondertekende-pakketten-smartscreen-en-smart-app-control) staat hoe, en wat je kunt doen met Smart App Control.
+**Windows kan je de eerste keer waarschuwen.** De bestanden zijn niet ondertekend met een code-handtekening, dus SmartScreen kan ze tegenhouden (“Uw pc wordt beschermd”; mogelijk moet je eerst op *Meer informatie* klikken om *Toch uitvoeren* te zien), en op Windows 11 met Smart App Control ingeschakeld wordt de `.msi` helemaal geblokkeerd. Elke release heeft een `SHA256SUMS`-bestand waarmee je je download kunt controleren. In de [installatiegids](../install/INSTALL.nl.md#niet-ondertekende-pakketten-smartscreen-en-smart-app-control) staat hoe, en wat je kunt doen met Smart App Control.
 
 **Over het menu op het eerste niveau:** op Windows 11 voegt de `.msi` voor alle gebruikers een klein pakket toe dat is ondertekend met een zelfondertekend certificaat en vertrouwt dat certificaat; dat is wat Windows voor het eerste niveau vereist. Bij het verwijderen verdwijnen beide. Wil je dat liever niet, installeer dan met `msiexec /i 7-ZSTar-<version>-<arch>.msi SPARSE=0`. Het pakket wordt geregistreerd voor het account dat het installatieprogramma uitvoert; andere accounts registreren het apart.
 

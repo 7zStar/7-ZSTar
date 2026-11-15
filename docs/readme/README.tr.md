@@ -1,4 +1,4 @@
-<!-- synced-with: README.md @ 8d159f1 -->
+<!-- synced-with: README.md @ 039715e -->
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../logo/wordmark-dark@3x.png">
   <img src="../logo/wordmark-light@3x.png" alt="7-ZSTar" width="230">
@@ -49,7 +49,7 @@ tar.zst, zip’ten %15 ila %23 daha küçük çıktı ve daha yavaş olmadı. En
 
 Her biri x86 ve arm64 için de vardır; Windows’unuzla eşleşeni seçin. 64 bit Windows’ta x86 paketlerinde sağ tık menüsü olmayabilir; arm64 derlemeleri henüz gerçek donanımda denenmedi. 7-ZSTar, resmî 7-Zip’i etkilemeden onunla yan yana kurulur.
 
-**Windows ilk seferde sizi uyarabilir.** Dosyalar kod imzalı değildir; bu yüzden SmartScreen onları durdurabilir (“Windows kişisel bilgisayarınızı korudu”; *Yine de çalıştır* seçeneğini görmek için uyarıyı genişletmeniz gerekebilir) ve Akıllı Uygulama Denetimi açık olan Windows 11’de `.msi` doğrudan engellenir. Her sürümde, indirdiğiniz dosyayı karşılaştırabileceğiniz bir `SHA256SUMS` dosyası bulunur. Bunun nasıl yapıldığını ve Akıllı Uygulama Denetimi için ne yapılacağını [kurulum belgesi](../install/INSTALL.tr.md#i̇mzasız-paketler-smartscreen-ve-akıllı-uygulama-denetimi) anlatır.
+**Windows ilk seferde sizi uyarabilir.** Dosyalar kod imzalı değildir; bu yüzden SmartScreen onları durdurabilir (“Windows kişisel bilgisayarınızı korudu”; *Yine de çalıştır* seçeneğini görmek için *Ek bilgi* bağlantısına tıklamanız gerekebilir) ve Akıllı Uygulama Denetimi açık olan Windows 11’de `.msi` doğrudan engellenir. Her sürümde, indirdiğiniz dosyayı karşılaştırabileceğiniz bir `SHA256SUMS` dosyası bulunur. Bunun nasıl yapıldığını ve Akıllı Uygulama Denetimi için ne yapılacağını [kurulum belgesi](../install/INSTALL.tr.md#i̇mzasız-paketler-smartscreen-ve-akıllı-uygulama-denetimi) anlatır.
 
 **İlk düzey menü hakkında:** Windows 11’de tüm kullanıcılar için `.msi`, kendinden imzalı bir sertifikayla imzalanmış küçük bir paket ekler ve bu sertifikaya güvenir; Windows’un ilk düzey için istediği budur. Kaldırma ikisini de siler. İstemezseniz `msiexec /i 7-ZSTar-<version>-<arch>.msi SPARSE=0` ile kurun. Paket, yükleyiciyi çalıştıran hesap için kaydedilir; diğer hesaplar onu ayrıca kaydeder.
 

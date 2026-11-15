@@ -1,4 +1,4 @@
-<!-- synced-with: README.md @ 8d159f1 -->
+<!-- synced-with: README.md @ 039715e -->
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../logo/wordmark-dark@3x.png">
   <img src="../logo/wordmark-light@3x.png" alt="7-ZSTar" width="230">
@@ -49,7 +49,7 @@ tar.zst 파일은 zip보다 15~23% 작았고 속도도 뒤지지 않았습니다
 
 각각 x86과 arm64용도 있으니 사용 중인 Windows에 맞는 것을 고르세요. 64비트 Windows에서는 x86 패키지에 오른쪽 클릭 메뉴가 없을 수 있고, arm64 빌드는 아직 실제 하드웨어에서 시험하지 못했습니다. 7-ZSTar는 공식 7-Zip과 나란히 설치되며 서로 영향을 주지 않습니다.
 
-**처음 실행할 때 Windows가 경고를 표시할 수 있습니다.** 파일에 코드 서명이 없어서 SmartScreen이 막을 수 있으며(“Windows의 PC 보호”, 경고를 펼쳐야 “실행”(“Run anyway”)이 보일 수 있습니다), 스마트 앱 컨트롤을 켠 Windows 11에서는 `.msi`가 아예 차단됩니다. 모든 릴리스에는 내려받은 파일과 대조해 볼 수 있는 `SHA256SUMS` 파일이 있습니다. 확인하는 방법과 스마트 앱 컨트롤에 대한 대처법은 [설치 안내](../install/INSTALL.ko.md#서명되지-않은-패키지-smartscreen-및-스마트-앱-컨트롤)에 있습니다.
+**처음 실행할 때 Windows가 경고를 표시할 수 있습니다.** 파일에 코드 서명이 없어서 SmartScreen이 막을 수 있으며(“Windows의 PC 보호”, “추가 정보”를 눌러야 “실행”이 보일 수 있습니다), 스마트 앱 컨트롤을 켠 Windows 11에서는 `.msi`가 아예 차단됩니다. 모든 릴리스에는 내려받은 파일과 대조해 볼 수 있는 `SHA256SUMS` 파일이 있습니다. 확인하는 방법과 스마트 앱 컨트롤에 대한 대처법은 [설치 안내](../install/INSTALL.ko.md#서명되지-않은-패키지-smartscreen-및-스마트-앱-컨트롤)에 있습니다.
 
 **첫 화면 메뉴에 대해:** Windows 11에서 모든 사용자용 `.msi`는 자체 서명 인증서로 서명한 작은 패키지를 함께 추가하고 그 인증서를 신뢰하도록 등록합니다. 첫 화면에 들어가려면 Windows가 이렇게 하도록 요구합니다. 제거하면 둘 다 삭제됩니다. 원하지 않으면 `msiexec /i 7-ZSTar-<version>-<arch>.msi SPARSE=0`으로 설치하세요. 이 패키지는 설치 프로그램을 실행한 계정에만 등록되며, 다른 계정은 각자 따로 등록합니다.
 

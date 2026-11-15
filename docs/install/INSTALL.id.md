@@ -1,4 +1,4 @@
-<!-- synced-with: docs/INSTALL.md @ 8d159f1 -->
+<!-- synced-with: docs/INSTALL.md @ 039715e -->
 # Menginstal 7-ZSTar
 
 [English](../INSTALL.md) · [繁體中文](INSTALL.zh-Hant.md) · [简体中文](INSTALL.zh-Hans.md) · [Deutsch](INSTALL.de.md) · [Français](INSTALL.fr.md) · [Español](INSTALL.es.md) · [Português (Brasil)](INSTALL.pt-BR.md) · [日本語](INSTALL.ja.md) · [Tiếng Việt](INSTALL.vi.md) · [Русский](INSTALL.ru.md) · [한국어](INSTALL.ko.md) · [Italiano](INSTALL.it.md) · [Polski](INSTALL.pl.md) · [Türkçe](INSTALL.tr.md) · [Nederlands](INSTALL.nl.md) · [Українська](INSTALL.uk.md) · **Bahasa Indonesia** · [ไทย](INSTALL.th.md) · [Čeština](INSTALL.cs.md) · [Magyar](INSTALL.hu.md) · [Română](INSTALL.ro.md) · [Svenska](INSTALL.sv.md) · [Ελληνικά](INSTALL.el.md) · [हिन्दी](INSTALL.hi.md) · [العربية](INSTALL.ar.md) · [فارسی](INSTALL.fa.md) · [עברית](INSTALL.he.md) · [Esperanto](INSTALL.eo.md)
@@ -116,7 +116,7 @@ setiap rilis jika Anda lebih suka membangunnya sendiri: lihat [build/README.md](
 Setelah hash cocok dan Anda yakin dengan asal file:
 
 - **`.msi`** - jalankan seperti biasa. Jika SmartScreen menghentikannya, pilih opsi untuk
-  tetap menjalankannya ("Run anyway" pada Windows berbahasa Inggris; "Tetap jalankan"). Jendela peringatan
+  tetap menjalankannya ("Tetap jalankan" pada Windows berbahasa Indonesia). Jendela peringatan
   mungkin perlu diperluas dulu: pada mesin Windows 10 yang diuji, jendela itu
   hanya menawarkan tombol untuk tidak menjalankan file ("Jangan jalankan") sampai tautan di bawah pesannya
   ("Informasi lainnya") diklik. `.msi` untuk semua pengguna kemudian meminta persetujuan Administrator seperti
@@ -142,15 +142,14 @@ Yang terjadi saat 7-ZSTar 26.05.1 dicoba di Windows 11 Pro 25H2 (build
 26200.8037) dengan Kontrol Aplikasi Pintar diaktifkan:
 
 - **Penginstal `.msi` diblokir**, baik yang untuk semua pengguna maupun yang per pengguna.
-  Pada Windows berbahasa Mandarin Tradisional, Windows Installer menampilkan
-  「系統禁用此安裝。請連絡系統管理員。」, dan notifikasi Keamanan Windows menyatakan
+  Windows Installer menampilkan pesan 1625-nya, yang pada Windows berbahasa Inggris
+  berbunyi "The system administrator has set policies to prevent this installation."
+  (artinya: administrator sistem telah menetapkan kebijakan untuk mencegah penginstalan ini).
+  Untuk beberapa bahasa tampilan, Windows tidak memiliki terjemahan pesan ini dan
+  menampilkannya dalam bahasa saat Windows diinstal. Notifikasi Keamanan Windows menyatakan
   bahwa Kontrol Aplikasi Pintar telah memblokir file itu karena Windows tidak dapat mengetahui siapa
   penerbitnya dan itu bukan aplikasi yang dikenal Windows. Tidak ada opsi untuk
-  melanjutkan, dan `msiexec /i ... /qn` mengembalikan error 1625. Pesan itu
-  adalah string 1625 milik Windows Installer; pada Windows berbahasa Inggris, string yang sama
-  berbunyi "The system administrator has set policies to prevent this
-  installation." (dibaca dari sumber daya bahasa Inggris Windows Installer, tidak terlihat di
-  layar).
+  melanjutkan, dan `msiexec /i ... /qn` mengembalikan error 1625.
 - **Program dari `.zip` berjalan.** `7zFM.exe`, yang diekstrak dari `.zip`
   portabel, berjalan normal dalam pengujian yang sama. Apakah Windows mengizinkan program tanpa tanda tangan
   berjalan adalah penilaian Windows sendiri terhadap file itu, sehingga hasilnya mungkin berbeda di
@@ -161,7 +160,7 @@ Yang terjadi saat 7-ZSTar 26.05.1 dicoba di Windows 11 Pro 25H2 (build
 
 Jadi di PC dengan Kontrol Aplikasi Pintar yang aktif, **penginstal tidak dapat diinstal**,
 dan memeriksa `SHA256SUMS` tidak mengubahnya. Yang mengubahnya adalah mematikan Kontrol Aplikasi
-Pintar di aplikasi Keamanan Windows, di bagian Pengaturan Kontrol Aplikasi Pintar (pada Windows berbahasa Mandarin Tradisional yang diuji: Windows 安全性, 應用程式與瀏覽器控制, 智慧型應用程式控制設定).
+Pintar di Keamanan Windows > Kontrol aplikasi dan browser > Pengaturan Kontrol Aplikasi Pintar.
 Dalam pengujian, memilih opsi Nonaktif berlaku seketika tanpa restart, dan penginstal
 kemudian berhasil diinstal. Ini adalah pengaturan untuk seluruh PC dan tidak ada yang
 di sini meminta Anda mengubahnya: itu keputusan Anda, atau keputusan Administrator Anda pada PC yang dikelola.

@@ -1,4 +1,4 @@
-<!-- synced-with: docs/INSTALL.md @ 8d159f1 -->
+<!-- synced-with: docs/INSTALL.md @ 039715e -->
 # 7-ZSTar 설치하기
 
 [English](../INSTALL.md) · [繁體中文](INSTALL.zh-Hant.md) · [简体中文](INSTALL.zh-Hans.md) · [Deutsch](INSTALL.de.md) · [Français](INSTALL.fr.md) · [Español](INSTALL.es.md) · [Português (Brasil)](INSTALL.pt-BR.md) · [日本語](INSTALL.ja.md) · [Tiếng Việt](INSTALL.vi.md) · [Русский](INSTALL.ru.md) · **한국어** · [Italiano](INSTALL.it.md) · [Polski](INSTALL.pl.md) · [Türkçe](INSTALL.tr.md) · [Nederlands](INSTALL.nl.md) · [Українська](INSTALL.uk.md) · [Bahasa Indonesia](INSTALL.id.md) · [ไทย](INSTALL.th.md) · [Čeština](INSTALL.cs.md) · [Magyar](INSTALL.hu.md) · [Română](INSTALL.ro.md) · [Svenska](INSTALL.sv.md) · [Ελληνικά](INSTALL.el.md) · [हिन्दी](INSTALL.hi.md) · [العربية](INSTALL.ar.md) · [فارسی](INSTALL.fa.md) · [עברית](INSTALL.he.md) · [Esperanto](INSTALL.eo.md)
@@ -99,8 +99,8 @@ Linux 도구와의 상호 운용성은 `test/interop/REPORT.md`에 있습니다.
 
 해시가 일치하고 파일의 출처에 만족한다면:
 
-- **`.msi`** - 평소처럼 실행합니다. SmartScreen이 막으면 그래도 실행하는 옵션("실행")을 선택합니다
-  (영어 Windows에서는 "Run anyway"입니다). 경고 창을 먼저 펼쳐야 할 수도 있습니다.
+- **`.msi`** - 평소처럼 실행합니다. SmartScreen이 막으면 그래도 실행하는 옵션을 선택합니다
+  (한국어 Windows에서는 "실행"입니다). 경고 창을 먼저 펼쳐야 할 수도 있습니다.
   시험한 Windows 10 PC에서는 경고 창의 메시지 아래에 있는 "추가 정보" 링크를 누르기 전까지
   파일을 실행하지 않는 "실행 안 함" 단추만 표시되었습니다.
   그러면 모든 사용자용 `.msi`는 다른 설치 관리자와 마찬가지로 관리자 승인을 요청합니다.
@@ -120,14 +120,11 @@ SmartScreen은 서명 여부만이 아니라 파일이 얼마나 널리 알려�
 
 스마트 앱 컨트롤을 "켬"으로 둔 Windows 11 Pro 25H2(build 26200.8037)에서 7-ZSTar 26.05.1을 시험했을 때의 결과는 다음과 같습니다.
 
-- **`.msi` 설치 관리자가 차단되었습니다.** 모든 사용자용과 사용자별 설치 관리자 모두 같았습니다. 중국어 번체 Windows에서 Windows Installer는
-  「系統禁用此安裝。請連絡系統管理員。」(뜻: 이 설치는 시스템에서 금지되어 있으니 시스템 관리자에게 문의하라는 내용)라고 표시했고, Windows 보안 알림은
+- **`.msi` 설치 관리자가 차단되었습니다.** 모든 사용자용과 사용자별 설치 관리자 모두 같았습니다. Windows Installer는 1625번 메시지를 표시했으며, 한국어 Windows에서는
+  "시스템 관리자가 설치하지 못하도록 설정해 놓았습니다."입니다. 일부 표시 언어에는 이 메시지의 번역이 없어서, 이 경우 Windows를 설치할 때의 언어로 표시됩니다. Windows 보안 알림은
   Windows가 게시자를 알 수 없고 Windows가 아는 앱도 아니어서
   스마트 앱 컨트롤이 파일을 차단했다고 알렸습니다. 계속 진행할 옵션은 없었고,
-  `msiexec /i ... /qn`은 error 1625를 반환했습니다. 이 메시지는
-  Windows Installer의 string 1625이며, 영어 Windows에서는 같은 문자열이
-  "The system administrator has set policies to prevent this installation."로 표시됩니다
-  (Windows Installer의 영어 리소스에서 읽은 것이며 화면에서 확인한 것은 아닙니다).
+  `msiexec /i ... /qn`은 error 1625를 반환했습니다.
 - **`.zip`의 프로그램은 실행되었습니다.** 같은 시험에서 포터블 `.zip`에서 풀어낸 `7zFM.exe`가
   정상적으로 시작되었습니다. 서명되지 않은 프로그램의 실행을 허용할지는
   Windows가 그 파일에 대해 내리는 개별 판단이므로, 사용 중인 PC에서는 다를 수 있습니다.
@@ -136,8 +133,8 @@ SmartScreen은 서명 여부만이 아니라 파일이 얼마나 널리 알려�
   켠 직후의 설치 성공이 설치 관리자가 허용된다는 뜻은 아닙니다.
 
 따라서 스마트 앱 컨트롤이 켜져 있는 PC에서는 **설치 관리자를 설치할 수 없으며**,
-`SHA256SUMS`를 확인해도 이는 달라지지 않습니다. 달라지는 것은 Windows 보안 앱의 스마트 앱 컨트롤 설정에서
-스마트 앱 컨트롤을 끄는 것입니다(시험한 중국어 번체 Windows에서의 경로: Windows 安全性, 應用程式與瀏覽器控制, 智慧型應用程式控制設定).
+`SHA256SUMS`를 확인해도 이는 달라지지 않습니다. 달라지는 것은 Windows 보안 > 앱 및 브라우저 컨트롤 > 스마트 앱 컨트롤 설정에서
+스마트 앱 컨트롤을 끄는 것입니다.
 시험에서는 "끄기"를 선택하자 다시 시작하지 않아도 즉시 적용되었고,
 그 뒤 설치 관리자가 설치되었습니다. 이는 PC 전체에 적용되는 설정이며
 여기서 변경을 요구하는 것은 아닙니다. 그것은 본인이, 관리되는 PC라면 관리자가 결정할 일입니다.

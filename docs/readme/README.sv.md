@@ -1,4 +1,4 @@
-<!-- synced-with: README.md @ 8d159f1 -->
+<!-- synced-with: README.md @ 039715e -->
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../logo/wordmark-dark@3x.png">
   <img src="../logo/wordmark-light@3x.png" alt="7-ZSTar" width="230">
@@ -49,7 +49,7 @@ De flesta vill ha `.msi` för alla användare, x64, från [Releaser](https://git
 
 Alla finns även för x86 och arm64; välj den som passar din Windows. I 64-bitars Windows kanske x86-paketen saknar högerklicksmeny, och arm64-byggena har ännu inte prövats på riktig hårdvara. 7-ZSTar installeras vid sidan av den officiella versionen av 7-Zip utan att påverka den.
 
-**Windows kan varna dig första gången.** Filerna är inte kodsignerade, så SmartScreen kan stoppa dem (”Windows har skyddat datorn”; du kan behöva expandera varningen för att se *Kör ändå*), och i Windows 11 med Smart appkontroll påslagen blockeras `.msi` helt. Varje release har en `SHA256SUMS`-fil att kontrollera din nedladdning mot. [INSTALL.sv.md](../install/INSTALL.sv.md#osignerade-paket-smartscreen-och-smart-appkontroll) förklarar hur, och vad du kan göra åt Smart appkontroll.
+**Windows kan varna dig första gången.** Filerna är inte kodsignerade, så SmartScreen kan stoppa dem (”Windows har skyddat datorn”; du kan behöva klicka på *Mer information* för att se *Kör ändå*), och i Windows 11 med Smart appkontroll påslagen blockeras `.msi` helt. Varje release har en `SHA256SUMS`-fil att kontrollera din nedladdning mot. [INSTALL.sv.md](../install/INSTALL.sv.md#osignerade-paket-smartscreen-och-smart-appkontroll) förklarar hur, och vad du kan göra åt Smart appkontroll.
 
 **Om menyn på första nivån:** i Windows 11 lägger `.msi` för alla användare till ett litet paket signerat med ett självsignerat certifikat och litar på det certifikatet; det är vad Windows kräver för första nivån. Avinstallationen tar bort båda. Vill du inte det installerar du med `msiexec /i 7-ZSTar-<version>-<arch>.msi SPARSE=0`. Paketet registreras för det konto som kör installationsprogrammet; andra konton registrerar det separat.
 

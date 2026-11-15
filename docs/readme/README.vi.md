@@ -1,4 +1,4 @@
-<!-- synced-with: README.md @ 8d159f1 -->
+<!-- synced-with: README.md @ 039715e -->
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../logo/wordmark-dark@3x.png">
   <img src="../logo/wordmark-light@3x.png" alt="7-ZSTar" width="230">
@@ -49,7 +49,7 @@ Hầu hết mọi người chỉ cần tệp `.msi` x64 cho mọi người dùng
 
 Mỗi loại cũng có bản x86 và arm64; hãy chọn bản khớp với Windows của bạn. Trên Windows 64-bit, các gói x86 có thể không có menu chuột phải, và các bản arm64 chưa được thử trên phần cứng thật. 7-ZSTar cài song song với 7-Zip chính thức mà không ảnh hưởng đến nó.
 
-**Lần đầu, Windows có thể cảnh báo.** Các tệp này chưa được ký mã (code-sign), nên SmartScreen có thể chặn chúng (“Windows bảo vệ máy tính của bạn”; có thể bạn phải mở rộng cảnh báo để thấy nút *Chạy dù thế nào đi nữa*), và trên Windows 11 khi Kiểm soát Ứng dụng Thông minh đang bật, tệp `.msi` bị chặn hẳn. Mỗi bản phát hành đều có tệp `SHA256SUMS` để bạn đối chiếu tệp đã tải. [Hướng dẫn cài đặt](../install/INSTALL.vi.md#gói-chưa-ký-smartscreen-và-kiểm-soát-ứng-dụng-thông-minh) giải thích cách làm, và cách xử lý khi gặp Kiểm soát Ứng dụng Thông minh.
+**Lần đầu, Windows có thể cảnh báo.** Các tệp này chưa được ký mã (code-sign), nên SmartScreen có thể chặn chúng (“Windows bảo vệ máy tính của bạn”; có thể bạn phải nhấp *Thông tin thêm* để thấy nút *Chạy dù thế nào đi nữa*), và trên Windows 11 khi Kiểm soát Ứng dụng Thông minh đang bật, tệp `.msi` bị chặn hẳn. Mỗi bản phát hành đều có tệp `SHA256SUMS` để bạn đối chiếu tệp đã tải. [Hướng dẫn cài đặt](../install/INSTALL.vi.md#gói-chưa-ký-smartscreen-và-kiểm-soát-ứng-dụng-thông-minh) giải thích cách làm, và cách xử lý khi gặp Kiểm soát Ứng dụng Thông minh.
 
 **Về menu cấp đầu tiên:** trên Windows 11, `.msi` cho mọi người dùng thêm một gói nhỏ được ký bằng chứng chỉ tự ký và tin cậy chứng chỉ đó; đó là điều Windows yêu cầu để lên cấp đầu tiên. Gỡ cài đặt sẽ xóa cả hai. Nếu bạn không muốn vậy, hãy cài bằng `msiexec /i 7-ZSTar-<version>-<arch>.msi SPARSE=0`. Gói được đăng ký cho tài khoản chạy trình cài đặt; các tài khoản khác phải đăng ký riêng.
 

@@ -1,4 +1,4 @@
-<!-- synced-with: README.md @ 8d159f1 -->
+<!-- synced-with: README.md @ 039715e -->
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../logo/wordmark-dark@3x.png">
   <img src="../logo/wordmark-light@3x.png" alt="7-ZSTar" width="230">
@@ -49,7 +49,7 @@ Kebanyakan orang cukup mengambil `.msi` x64 untuk semua pengguna dari [Releases]
 
 Masing-masing juga tersedia untuk x86 dan arm64; pilih yang sesuai dengan Windows Anda. Di Windows 64-bit, paket x86 mungkin tidak punya menu klik kanan, dan build arm64 belum dicoba di perangkat keras sungguhan. 7-ZSTar bisa dipasang berdampingan dengan 7-Zip resmi tanpa memengaruhinya.
 
-**Windows mungkin memberi peringatan saat pertama kali.** File-nya tidak ditandatangani kode, jadi SmartScreen bisa menghentikannya (“Windows melindungi PC Anda”; mungkin Anda perlu membuka peringatan itu dulu untuk melihat *Tetap jalankan*), dan di Windows 11 yang Kontrol Aplikasi Pintar-nya aktif, `.msi` langsung diblokir. Setiap rilis menyertakan file `SHA256SUMS` untuk memeriksa unduhan Anda. [Panduan instalasi](../install/INSTALL.id.md#paket-tanpa-tanda-tangan-smartscreen-dan-kontrol-aplikasi-pintar) menjelaskan caranya, dan apa yang perlu dilakukan terkait Kontrol Aplikasi Pintar.
+**Windows mungkin memberi peringatan saat pertama kali.** File-nya tidak ditandatangani kode, jadi SmartScreen bisa menghentikannya (“Windows melindungi PC Anda”; mungkin Anda perlu mengeklik *Informasi lainnya* untuk melihat *Tetap jalankan*), dan di Windows 11 yang Kontrol Aplikasi Pintar-nya aktif, `.msi` langsung diblokir. Setiap rilis menyertakan file `SHA256SUMS` untuk memeriksa unduhan Anda. [Panduan instalasi](../install/INSTALL.id.md#paket-tanpa-tanda-tangan-smartscreen-dan-kontrol-aplikasi-pintar) menjelaskan caranya, dan apa yang perlu dilakukan terkait Kontrol Aplikasi Pintar.
 
 **Tentang menu tingkat pertama:** di Windows 11, `.msi` untuk semua pengguna menambahkan paket kecil yang ditandatangani dengan sertifikat yang dibuat sendiri (self-signed) dan memercayai sertifikat itu; itulah yang disyaratkan Windows agar bisa tampil di tingkat pertama. Saat di-uninstal, keduanya ikut dihapus. Jika Anda tidak menginginkannya, instal dengan `msiexec /i 7-ZSTar-<version>-<arch>.msi SPARSE=0`. Paket itu didaftarkan untuk akun yang menjalankan penginstal; akun lain mendaftarkannya sendiri-sendiri.
 

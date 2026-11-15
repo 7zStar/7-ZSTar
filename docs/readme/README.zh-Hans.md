@@ -1,4 +1,4 @@
-<!-- synced-with: README.md @ 8d159f1 -->
+<!-- synced-with: README.md @ 039715e -->
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../logo/wordmark-dark@3x.png">
   <img src="../logo/wordmark-light@3x.png" alt="7-ZSTar" width="230">
@@ -47,7 +47,7 @@ tar.zst 的体积比 zip 小 15% 到 23%，速度也不比 zip 慢。7z 生成�
 
 每种也都有 x86 和 arm64 版本，请选择与你的 Windows 相符的那个。在 64 位 Windows 上，x86 版本可能没有右键菜单；arm64 版本尚未在真机上运行过。7-ZSTar 可以与官方 7-Zip 同时安装，不会影响官方 7-Zip。
 
-**第一次运行时，Windows 可能会弹出警告。** 这些文件没有代码签名，所以 SmartScreen 可能会拦截（显示“Windows 已保护你的电脑”，可能需要展开警告才能看到“仍要运行”）；在已打开智能应用控制的 Windows 11 上，`.msi` 会被直接阻止。每个发行版都附有 `SHA256SUMS` 文件，可用来核对你下载的文件。核对方法，以及智能应用控制的应对办法，见[安装说明](../install/INSTALL.zh-Hans.md#未签名的安装包smartscreen-与智能应用控制)。
+**第一次运行时，Windows 可能会弹出警告。** 这些文件没有代码签名，所以 SmartScreen 可能会拦截（显示“Windows 已保护你的电脑”，可能需要先点击“更多信息”才能看到“仍要运行”）；在已打开智能应用控制的 Windows 11 上，`.msi` 会被直接阻止。每个发行版都附有 `SHA256SUMS` 文件，可用来核对你下载的文件。核对方法，以及智能应用控制的应对办法，见[安装说明](../install/INSTALL.zh-Hans.md#未签名的安装包smartscreen-与智能应用控制)。
 
 **关于第一级菜单：** 在 Windows 11 上，“为所有用户安装”的 `.msi` 会额外安装一个用自签名证书签署的小型软件包，并信任这张证书；这是 Windows 对进入第一级菜单的要求。卸载时两者都会移除。如果不想这样，用 `msiexec /i 7-ZSTar-<version>-<arch>.msi SPARSE=0` 安装即可。这个软件包只为运行安装程序的账户注册，其他账户需要各自注册。
 

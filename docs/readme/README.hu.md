@@ -1,4 +1,4 @@
-<!-- synced-with: README.md @ 8d159f1 -->
+<!-- synced-with: README.md @ 039715e -->
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../logo/wordmark-dark@3x.png">
   <img src="../logo/wordmark-light@3x.png" alt="7-ZSTar" width="230">
@@ -49,7 +49,7 @@ A legtöbben a minden felhasználónak szóló x64 `.msi` fájlt keresik, amely 
 
 Mindegyik x86 és arm64 változatban is elérhető; válaszd azt, amelyik megfelel a Windowsodnak. 64 bites Windowson az x86 csomagoknak előfordulhat, hogy nincs jobb gombos menüjük, az arm64 buildeket pedig még nem próbálták ki valódi hardveren. A 7-ZSTar a hivatalos 7-Zip mellett települ, anélkül hogy az működésére hatással lenne.
 
-**A Windows az első alkalommal figyelmeztethet.** A fájlok nincsenek kódaláírással ellátva, ezért a SmartScreen megállíthatja őket („A Windows megvédte a számítógépét”; a *Futtatás mindenképpen* megjelenítéséhez előfordulhat, hogy ki kell bontanod a figyelmeztetést), a bekapcsolt Intelligens alkalmazáskezeléssel rendelkező Windows 11-en pedig az `.msi` egyenesen le van tiltva. Minden kiadáshoz tartozik egy `SHA256SUMS` fájl, amellyel ellenőrizheted a letöltést. Hogy hogyan, és mit tehetsz az Intelligens alkalmazáskezelés ellen, azt az [INSTALL.md](../install/INSTALL.hu.md#aláíratlan-csomagok-smartscreen-és-intelligens-alkalmazáskezelés) magyarázza el.
+**A Windows az első alkalommal figyelmeztethet.** A fájlok nincsenek kódaláírással ellátva, ezért a SmartScreen megállíthatja őket („A Windows megvédte a számítógépét”; a *Futtatás mindenképpen* megjelenítéséhez előfordulhat, hogy a *További információ* hivatkozásra kell kattintanod), a bekapcsolt Intelligens alkalmazáskezeléssel rendelkező Windows 11-en pedig az `.msi` egyenesen le van tiltva. Minden kiadáshoz tartozik egy `SHA256SUMS` fájl, amellyel ellenőrizheted a letöltést. Hogy hogyan, és mit tehetsz az Intelligens alkalmazáskezelés ellen, azt az [INSTALL.md](../install/INSTALL.hu.md#aláíratlan-csomagok-smartscreen-és-intelligens-alkalmazáskezelés) magyarázza el.
 
 **Az első szintű menüről:** Windows 11-en a minden felhasználónak szóló `.msi` hozzáad egy önaláírt tanúsítvánnyal aláírt kis csomagot, és megbízhatónak jelöli ezt a tanúsítványt; a Windows ezt követeli meg az első szinthez. Az eltávolítás mindkettőt eltávolítja. Ha ezt nem szeretnéd, telepíts a következővel: `msiexec /i 7-ZSTar-<version>-<arch>.msi SPARSE=0`. A csomag arra a fiókra regisztrálódik, amelyik a telepítőt futtatja; a többi fiók külön regisztrálja.
 

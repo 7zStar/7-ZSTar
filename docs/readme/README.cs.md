@@ -1,4 +1,4 @@
-<!-- synced-with: README.md @ 8d159f1 -->
+<!-- synced-with: README.md @ 039715e -->
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../logo/wordmark-dark@3x.png">
   <img src="../logo/wordmark-light@3x.png" alt="7-ZSTar" width="230">
@@ -49,7 +49,7 @@ Většina lidí chce `.msi` pro všechny uživatele, x64, ze stránky [Vydání]
 
 Každý je i pro x86 a arm64; vyberte ten, který odpovídá vašemu Windows. V 64bitovém Windows nemusí mít balíčky x86 kontextovou nabídku a sestavení pro arm64 zatím nebyla vyzkoušena na skutečném hardwaru. 7-ZSTar se instaluje vedle oficiálního 7-Zip a nijak ho neovlivňuje.
 
-**Windows vás při prvním spuštění může varovat.** Soubory nejsou podepsané kódem, takže je Filtr SmartScreen v programu Microsoft Defender může zastavit („Systém Windows ochránil váš počítač“; možná bude nutné varování rozbalit, aby se zobrazilo *Přesto spustit*) a ve Windows 11 se zapnutou funkcí Inteligentní řízení aplikací se `.msi` zablokuje úplně. Každé vydání obsahuje soubor `SHA256SUMS`, proti kterému si můžete stažený soubor ověřit. [Instalace](../install/INSTALL.cs.md#nepodepsané-balíčky-smartscreen-a-inteligentní-řízení-aplikací) vysvětluje jak a také co dělat, když je zapnutá funkce Inteligentní řízení aplikací.
+**Windows vás při prvním spuštění může varovat.** Soubory nejsou podepsané kódem, takže je Filtr SmartScreen v programu Microsoft Defender může zastavit („Systém Windows ochránil váš počítač“; možná bude nutné kliknout na *Další informace*, aby se zobrazilo *Přesto spustit*) a ve Windows 11 se zapnutou funkcí Inteligentní řízení aplikací se `.msi` zablokuje úplně. Každé vydání obsahuje soubor `SHA256SUMS`, proti kterému si můžete stažený soubor ověřit. [Instalace](../install/INSTALL.cs.md#nepodepsané-balíčky-smartscreen-a-inteligentní-řízení-aplikací) vysvětluje jak a také co dělat, když je zapnutá funkce Inteligentní řízení aplikací.
 
 **K nabídce na první úrovni:** ve Windows 11 přidává `.msi` pro všechny uživatele malý balíček podepsaný sám sebou vystaveným certifikátem a tomuto certifikátu důvěřuje; právě to Windows pro první úroveň vyžadují. Odinstalace odstraní obojí. Pokud to nechcete, nainstalujte pomocí `msiexec /i 7-ZSTar-<version>-<arch>.msi SPARSE=0`. Balíček se registruje pro účet, který spouští instalační program; ostatní účty si ho registrují zvlášť.
 

@@ -1,4 +1,4 @@
-<!-- synced-with: README.md @ 8d159f1 -->
+<!-- synced-with: README.md @ 039715e -->
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../logo/wordmark-dark@3x.png">
   <img src="../logo/wordmark-light@3x.png" alt="7-ZSTar" width="230">
@@ -49,7 +49,7 @@ Majoritatea utilizatorilor vor fișierul `.msi` x64 pentru toți utilizatorii, d
 
 Fiecare există și pentru x86 și arm64; alegeți-l pe cel care corespunde versiunii dvs. de Windows. În Windows pe 64 de biți, este posibil ca pachetele x86 să nu aibă meniu contextual, iar variantele arm64 nu au fost încă încercate pe hardware real. 7-ZSTar se instalează alături de 7-Zip oficial, fără să îl afecteze.
 
-**Este posibil ca Windows să vă avertizeze prima dată.** Fișierele nu sunt semnate digital, așa că SmartScreen le poate opri („Windows v-a protejat computerul”; poate fi nevoie să extindeți avertismentul ca să vedeți „Executați oricum”), iar în Windows 11 cu Controlul inteligent al aplicațiilor activat, `.msi`-ul este blocat complet. Fiecare versiune are un fișier `SHA256SUMS` cu care vă puteți verifica descărcarea. [Ghidul de instalare](../install/INSTALL.ro.md#pachete-nesemnate-smartscreen-și-controlul-inteligent-al-aplicațiilor) explică cum, și ce puteți face în legătură cu Controlul inteligent al aplicațiilor.
+**Este posibil ca Windows să vă avertizeze prima dată.** Fișierele nu sunt semnate digital, așa că SmartScreen le poate opri („Windows v-a protejat computerul”; poate fi nevoie să faceți clic pe „Mai multe informații” ca să vedeți „Executați oricum”), iar în Windows 11 cu Controlul inteligent al aplicațiilor activat, `.msi`-ul este blocat complet. Fiecare versiune are un fișier `SHA256SUMS` cu care vă puteți verifica descărcarea. [Ghidul de instalare](../install/INSTALL.ro.md#pachete-nesemnate-smartscreen-și-controlul-inteligent-al-aplicațiilor) explică cum, și ce puteți face în legătură cu Controlul inteligent al aplicațiilor.
 
 **Despre meniul de prim nivel:** în Windows 11, `.msi`-ul pentru toți utilizatorii adaugă un pachet mic, semnat cu un certificat autosemnat, și acordă încredere acelui certificat; asta cere Windows pentru primul nivel. Dezinstalarea le elimină pe amândouă. Dacă preferați să nu, instalați cu `msiexec /i 7-ZSTar-<version>-<arch>.msi SPARSE=0`. Pachetul este înregistrat pentru contul care rulează programul de instalare; celelalte conturi îl înregistrează separat.
 

@@ -1,4 +1,4 @@
-<!-- synced-with: README.md @ 8d159f1 -->
+<!-- synced-with: README.md @ 039715e -->
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../logo/wordmark-dark@3x.png">
   <img src="../logo/wordmark-light@3x.png" alt="7-ZSTar" width="230">
@@ -49,7 +49,7 @@ Plej multaj homoj volas la `.msi` x64 por ĉiuj uzantoj el [Eldonoj](https://git
 
 Ĉiu estas ankaŭ por x86 kaj arm64; elektu tiun, kiu kongruas kun via Windows. En 64-bita Windows la pakaĵoj x86 eble ne havas dekstraklakan menuon, kaj la kompilaĵoj arm64 ankoraŭ ne estis provitaj sur reala aparataro. 7-ZSTar instaliĝas apud la oficiala 7-Zip sen influi ĝin.
 
-**Windows povas averti vin la unuan fojon.** La dosieroj ne estas kodsubskribitaj, do SmartScreen povas haltigi ilin («Windows protected your PC» (Windows protektis vian komputilon); eble necesas malfermi la averton por vidi *Run anyway* (rulu tamen)), kaj en Windows 11 kun ŝaltita Smart App Control (inteligenta kontrolo de aplikaĵoj) la `.msi` estas tute blokita. Ĉiu eldono havas dosieron `SHA256SUMS`, kun kiu vi povas kontroli vian elŝuton. [La instalaj klarigoj](../install/INSTALL.eo.md#nesubskribitaj-pakaĵoj-smartscreen-kaj-smart-app-control) klarigas kiel, kaj kion fari pri Smart App Control.
+**Windows povas averti vin la unuan fojon.** La dosieroj ne estas kodsubskribitaj, do SmartScreen povas haltigi ilin («Windows protected your PC» (Windows protektis vian komputilon); eble necesas klaki *More info* (pli da informoj) por vidi *Run anyway* (rulu tamen)), kaj en Windows 11 kun ŝaltita Smart App Control (inteligenta kontrolo de aplikaĵoj) la `.msi` estas tute blokita. Ĉiu eldono havas dosieron `SHA256SUMS`, kun kiu vi povas kontroli vian elŝuton. [La instalaj klarigoj](../install/INSTALL.eo.md#nesubskribitaj-pakaĵoj-smartscreen-kaj-smart-app-control) klarigas kiel, kaj kion fari pri Smart App Control.
 
 **Pri la menuo en la unua nivelo:** en Windows 11 la `.msi` por ĉiuj uzantoj aldonas malgrandan pakaĵon subskribitan per memsubskribita atestilo kaj fidas tiun atestilon; tion Windows postulas por la unua nivelo. Malinstalo forigas ambaŭ. Se vi preferas ne fari tion, instalu per `msiexec /i 7-ZSTar-<version>-<arch>.msi SPARSE=0`. La pakaĵo estas registrita por la konto, kiu rulas la instalilon; aliaj kontoj registras ĝin aparte.
 

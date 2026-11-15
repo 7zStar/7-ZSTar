@@ -1,4 +1,4 @@
-<!-- synced-with: docs/INSTALL.md @ 8d159f1 -->
+<!-- synced-with: docs/INSTALL.md @ 039715e -->
 # 安裝 7-ZSTar
 
 [English](../INSTALL.md) · **繁體中文** · [简体中文](INSTALL.zh-Hans.md) · [Deutsch](INSTALL.de.md) · [Français](INSTALL.fr.md) · [Español](INSTALL.es.md) · [Português (Brasil)](INSTALL.pt-BR.md) · [日本語](INSTALL.ja.md) · [Tiếng Việt](INSTALL.vi.md) · [Русский](INSTALL.ru.md) · [한국어](INSTALL.ko.md) · [Italiano](INSTALL.it.md) · [Polski](INSTALL.pl.md) · [Türkçe](INSTALL.tr.md) · [Nederlands](INSTALL.nl.md) · [Українська](INSTALL.uk.md) · [Bahasa Indonesia](INSTALL.id.md) · [ไทย](INSTALL.th.md) · [Čeština](INSTALL.cs.md) · [Magyar](INSTALL.hu.md) · [Română](INSTALL.ro.md) · [Svenska](INSTALL.sv.md) · [Ελληνικά](INSTALL.el.md) · [हिन्दी](INSTALL.hi.md) · [العربية](INSTALL.ar.md) · [فارسی](INSTALL.fa.md) · [עברית](INSTALL.he.md) · [Esperanto](INSTALL.eo.md)
@@ -51,7 +51,7 @@ Windows Vista 與 Server 2008 落在中間：執行檔載得進去，但工具�
 
 雜湊值核對無誤，而且你對檔案的來源也放心之後：
 
-- **`.msi`**：照平常的方式啟動。如果 SmartScreen 擋下來，請選擇仍要執行的選項（英文版 Windows 上是 “Run anyway”）。警告視窗可能得先展開：在測試用的 Windows 10 上，要先點訊息下方的「其他資訊」連結，視窗才會出現「仍要執行」按鈕，在那之前只有不要執行檔案的按鈕。全機安裝的 `.msi` 接著會像其他安裝程式一樣，要求系統管理員核准。
+- **`.msi`**：照平常的方式啟動。如果 SmartScreen 擋下來，請選擇仍要執行的選項（在繁體中文版 Windows 上是「仍要執行」）。警告視窗可能得先展開：在測試用的 Windows 10 上，要先點訊息下方的「其他資訊」連結，視窗才會出現「仍要執行」按鈕，在那之前只有不要執行檔案的按鈕。全機安裝的 `.msi` 接著會像其他安裝程式一樣，要求系統管理員核准。
 - **`.zip`**：解壓縮後，從資料夾裡啟動 `7zFM.exe` 或 `7z.exe`。裡面的程式同樣沒有簽章，所以你第一次啟動每一個程式時，Windows 可能都會顯示同樣的警告。
 
 SmartScreen 警告的依據是檔案的知名程度，不只是簽章；下載的人很少的檔案，即使有簽章也可能觸發警告。這裡的內容改變不了這一點，上面的步驟也沒有任何一步會關閉 SmartScreen。
@@ -62,11 +62,11 @@ SmartScreen 警告的依據是檔案的知名程度，不只是簽章；下載�
 
 在 Windows 11 Pro 25H2（組建 26200.8037）、已開啟智慧型應用程式控制的狀態下試用 7-ZSTar 26.05.1，結果如下：
 
-- **`.msi` 安裝程式被封鎖了**，全機安裝版與個別使用者版都一樣。在繁體中文版 Windows 上，Windows Installer 顯示「系統禁用此安裝。請連絡系統管理員。」，同時 Windows 安全性通知說，智慧型應用程式控制封鎖了該檔案，因為 Windows 無法得知是誰發布的，而且它不是 Windows 認識的應用程式。沒有任何可以繼續的選項，`msiexec /i ... /qn` 回傳了 error 1625。這則訊息是 Windows Installer 的 1625 號字串（string 1625）；在英文版 Windows 上，同一個字串寫的是 “The system administrator has set policies to prevent this installation.”（讀自 Windows Installer 的英文資源，不是在畫面上看到的）。
+- **`.msi` 安裝程式被封鎖了**，全機安裝版與個別使用者版都一樣。Windows Installer 顯示它的 1625 號訊息，在繁體中文版 Windows 上是「系統禁用此安裝。請連絡系統管理員。」；有些顯示語言沒有這則訊息的譯文，這時會改用 Windows 安裝時的語言顯示。Windows 安全性的通知則說，智慧型應用程式控制封鎖了該檔案，因為 Windows 無法得知是誰發布的，而且它不是 Windows 認識的應用程式。沒有任何可以繼續的選項，`msiexec /i ... /qn` 回傳了 error 1625。
 - **`.zip` 裡的程式可以執行。** 從免安裝 `.zip` 解壓縮出來的 `7zFM.exe`，在同一次測試中正常啟動。Windows 是否允許未簽章的程式執行，是它對該檔案的個別判斷，所以你的電腦上可能不一樣。
 - 剛開啟智慧型應用程式控制之後，`.msi` 還能安裝幾分鐘，然後才開始被封鎖。原因沒有找到，所以剛開啟後安裝成功，並不代表安裝程式被允許。
 
-所以在智慧型應用程式控制開啟的電腦上，**安裝程式無法安裝**，核對 `SHA256SUMS` 也改變不了這一點。能改變的，是到 Windows 安全性應用程式的智慧型應用程式控制設定裡把它關閉（以測試用的繁體中文版 Windows 來說：Windows 安全性, 應用程式與瀏覽器控制, 智慧型應用程式控制設定）。測試中選擇關閉後立即生效，不用重新啟動，之後安裝程式就能安裝了。這是整台電腦的設定，這裡沒有任何地方要求你更改：由你自己決定，在受管理的電腦上則由你的系統管理員決定。
+所以在智慧型應用程式控制開啟的電腦上，**安裝程式無法安裝**，核對 `SHA256SUMS` 也改變不了這一點。能改變的，是到 Windows 安全性 > 應用程式與瀏覽器控制 > 智慧型應用程式控制設定，把它關閉。測試中選擇關閉後立即生效，不用重新啟動，之後安裝程式就能安裝了。這是整台電腦的設定，這裡沒有任何地方要求你更改：由你自己決定，在受管理的電腦上則由你的系統管理員決定。
 
 另外值得先知道的是，之後能不能再把它開回來。Microsoft 的常見問題說，較新的 Windows 更新讓智慧型應用程式控制可以在不重新全新安裝 Windows 的情況下再次開啟，所以在沒有這些更新的版本上，關閉可能就是永久的。在這裡測試的組建上，關閉之後仍然提供開啟的選項；那是測試結果，不是對你的版本所做的保證。
 

@@ -1,4 +1,4 @@
-<!-- synced-with: docs/INSTALL.md @ 8d159f1 -->
+<!-- synced-with: docs/INSTALL.md @ 039715e -->
 # 安装 7-ZSTar
 
 [English](../INSTALL.md) · [繁體中文](INSTALL.zh-Hant.md) · **简体中文** · [Deutsch](INSTALL.de.md) · [Français](INSTALL.fr.md) · [Español](INSTALL.es.md) · [Português (Brasil)](INSTALL.pt-BR.md) · [日本語](INSTALL.ja.md) · [Tiếng Việt](INSTALL.vi.md) · [Русский](INSTALL.ru.md) · [한국어](INSTALL.ko.md) · [Italiano](INSTALL.it.md) · [Polski](INSTALL.pl.md) · [Türkçe](INSTALL.tr.md) · [Nederlands](INSTALL.nl.md) · [Українська](INSTALL.uk.md) · [Bahasa Indonesia](INSTALL.id.md) · [ไทย](INSTALL.th.md) · [Čeština](INSTALL.cs.md) · [Magyar](INSTALL.hu.md) · [Română](INSTALL.ro.md) · [Svenska](INSTALL.sv.md) · [Ελληνικά](INSTALL.el.md) · [हिन्दी](INSTALL.hi.md) · [العربية](INSTALL.ar.md) · [فارسی](INSTALL.fa.md) · [עברית](INSTALL.he.md) · [Esperanto](INSTALL.eo.md)
@@ -51,7 +51,7 @@ Windows Vista 和 Server 2008 处在两者之间：二进制文件能加载，�
 
 哈希值核对无误，而且你对文件的来源也放心之后：
 
-- **`.msi`**：照常启动。如果 SmartScreen 拦下来，请选择“仍要运行”（英文版 Windows 上是 “Run anyway”）。警告窗口可能需要先展开：在测试用的 Windows 10 上，要先点击消息下方的链接，在那之前只提供一个不运行该文件的按钮。为所有用户安装的 `.msi` 接着会像其他安装程序一样，要求管理员批准。
+- **`.msi`**：照常启动。如果 SmartScreen 拦下来，请选择仍要运行的选项（在简体中文版 Windows 上是“仍要运行”）。警告窗口可能需要先展开：在测试用的 Windows 10 上，要先点击消息下方的“更多信息”链接，在那之前只提供一个不运行该文件的按钮。为所有用户安装的 `.msi` 接着会像其他安装程序一样，要求管理员批准。
 - **`.zip`**：解压后，从文件夹里启动 `7zFM.exe` 或 `7z.exe`。里面的程序同样没有签名，所以你第一次启动每一个程序时，Windows 都可能显示同样的警告。
 
 SmartScreen 警告的依据是文件的知名度，不仅仅是签名；下载的人很少的文件，即使有签名也可能触发警告。这里的内容改变不了这一点，上面的步骤也没有任何一步会关闭 SmartScreen。
@@ -62,11 +62,11 @@ SmartScreen 警告的依据是文件的知名度，不仅仅是签名；下载�
 
 在 Windows 11 Pro 25H2（内部版本 26200.8037）、已打开智能应用控制的情况下试用 7-ZSTar 26.05.1，结果如下：
 
-- **`.msi` 安装程序被拦截了**，为所有用户安装的和仅当前用户的都一样。在繁体中文版 Windows 上，Windows Installer 显示了「系統禁用此安裝。請連絡系統管理員。」，同时 Windows 安全中心的通知说，智能应用控制拦截了该文件，因为 Windows 无法得知是谁发布的，而且它不是 Windows 认识的应用。没有任何可以继续的选项，`msiexec /i ... /qn` 返回了 error 1625。这条消息是 Windows Installer 的字符串 1625；在英文版 Windows 上，同一条字符串是 “The system administrator has set policies to prevent this installation.”（是从 Windows Installer 的英文资源中读出的，没有在屏幕上见到过）。
+- **`.msi` 安装程序被拦截了**，为所有用户安装的和仅当前用户的都一样。Windows Installer 显示了它的 1625 号消息，在简体中文版 Windows 上是“系统管理员设置了系统策略，禁止进行此安装。”；有些显示语言没有这条消息的译文，这时会改用 Windows 安装时的语言显示。Windows 安全中心的通知则说，智能应用控制拦截了该文件，因为 Windows 无法得知是谁发布的，而且它不是 Windows 认识的应用。没有任何可以继续的选项，`msiexec /i ... /qn` 返回了 error 1625。
 - **`.zip` 里的程序可以运行。** 从免安装 `.zip` 解压出来的 `7zFM.exe`，在同一次测试中正常启动了。Windows 是否允许未签名的程序运行，是它对该文件的单独判断，所以在你的电脑上可能不一样。
 - 刚打开智能应用控制之后，`.msi` 还能安装几分钟，然后才开始被拦截。原因没有找到，所以刚打开后安装成功，并不代表安装程序被允许。
 
-所以在智能应用控制处于打开状态的电脑上，**安装程序无法安装**，核对 `SHA256SUMS` 也改变不了这一点。能改变的，是到 Windows 安全中心应用的智能应用控制设置里把它关闭（以测试用的繁体中文版 Windows 来说：Windows 安全性, 應用程式與瀏覽器控制, 智慧型應用程式控制設定）。测试中选择“关闭”后立即生效，不用重启，之后安装程序就能安装了。这是整台电脑的设置，这里没有任何地方要求你更改：由你自己决定，在受管理的电脑上则由你的管理员决定。
+所以在智能应用控制处于打开状态的电脑上，**安装程序无法安装**，核对 `SHA256SUMS` 也改变不了这一点。能改变的，是到 Windows 安全中心 > 应用和浏览器控制 > 智能应用控制设置，把它关闭。测试中选择“关闭”后立即生效，不用重启，之后安装程序就能安装了。这是整台电脑的设置，这里没有任何地方要求你更改：由你自己决定，在受管理的电脑上则由你的管理员决定。
 
 另外值得先了解的是，之后还能不能再把它打开。Microsoft 的常见问题解答说，较新的 Windows 更新允许在不全新安装 Windows 的情况下再次打开智能应用控制，所以在没有这些更新的版本上，关闭可能就是永久的。在这里测试的版本上，关闭之后仍然提供打开的选项；那是测试结果，不是对你的版本做出的保证。
 

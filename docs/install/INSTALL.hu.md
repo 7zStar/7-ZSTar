@@ -1,4 +1,4 @@
-<!-- synced-with: docs/INSTALL.md @ 8d159f1 -->
+<!-- synced-with: docs/INSTALL.md @ 039715e -->
 # A 7-ZSTar telepítése
 
 [English](../INSTALL.md) · [繁體中文](INSTALL.zh-Hant.md) · [简体中文](INSTALL.zh-Hans.md) · [Deutsch](INSTALL.de.md) · [Français](INSTALL.fr.md) · [Español](INSTALL.es.md) · [Português (Brasil)](INSTALL.pt-BR.md) · [日本語](INSTALL.ja.md) · [Tiếng Việt](INSTALL.vi.md) · [Русский](INSTALL.ru.md) · [한국어](INSTALL.ko.md) · [Italiano](INSTALL.it.md) · [Polski](INSTALL.pl.md) · [Türkçe](INSTALL.tr.md) · [Nederlands](INSTALL.nl.md) · [Українська](INSTALL.uk.md) · [Bahasa Indonesia](INSTALL.id.md) · [ไทย](INSTALL.th.md) · [Čeština](INSTALL.cs.md) · **Magyar** · [Română](INSTALL.ro.md) · [Svenska](INSTALL.sv.md) · [Ελληνικά](INSTALL.el.md) · [हिन्दी](INSTALL.hi.md) · [العربية](INSTALL.ar.md) · [فارسی](INSTALL.fa.md) · [עברית](INSTALL.he.md) · [Esperanto](INSTALL.eo.md)
@@ -69,8 +69,8 @@ A `SHA256SUMS` csak az adott kiadásra feltöltött fájlokat fedi le. Ugyananna
 Ha a hashek egyeznek, és megnyugtat a fájl eredete:
 
 - **`.msi`** – indítsd el a szokásos módon. Ha a SmartScreen megállítja, válaszd azt a lehetőséget, amellyel mindenképpen
-  futtatható („Futtatás mindenképpen”; angol nyelvű Windowson „Run anyway”). Előfordulhat, hogy a figyelmeztető ablakot előbb ki kell bontani: a tesztelt Windows 10-es gépen
-  csak egy olyan gombot kínált, amely a fájl futtatását mellőzi, amíg az üzenete alatti hivatkozásra
+  futtatható (magyar nyelvű Windowson „Futtatás mindenképpen”). Előfordulhat, hogy a figyelmeztető ablakot előbb ki kell bontani: a tesztelt Windows 10-es gépen
+  csak egy olyan gombot kínált, amely a fájl futtatását mellőzi, amíg az üzenete alatti „További információ” hivatkozásra
   nem kattintottak. A minden felhasználónak szóló `.msi` ezután rendszergazdai jóváhagyást kér, mint
   bármely más telepítő.
 - **`.zip`** – csomagold ki, és indítsd el a `7zFM.exe`-t vagy a `7z.exe`-t a mappából. A benne lévő
@@ -85,18 +85,16 @@ Egyes Windows 11-es gépeken egy szigorúbb védelem, az **Intelligens alkalmaz�
 
 Ez történt, amikor a 7-ZSTar 26.05.1-et Windows 11 Pro 25H2-n (build 26200.8037), bekapcsolt Intelligens alkalmazáskezeléssel kipróbálták:
 
-- **Az `.msi` telepítők blokkolva lettek**, a minden felhasználónak szóló és a felhasználónkénti egyaránt. Hagyományos kínai nyelvű Windowson a Windows Installer ezt írta:
-  「系統禁用此安裝。請連絡系統管理員。」 (nagyjából: a rendszer letiltotta ezt a telepítést, forduljon a rendszergazdához), a Windows biztonság értesítése pedig azt közölte,
+- **Az `.msi` telepítők blokkolva lettek**, a minden felhasználónak szóló és a felhasználónkénti egyaránt. A Windows Installer az 1625-ös üzenetét jelenítette meg, amely magyar nyelvű Windowson így szól:
+  „A rendszergazda letiltotta a termék telepítését.” Egyes megjelenítési nyelveken a Windowsnak nincs fordítása erre az üzenetre, ilyenkor a Windows telepítésének nyelvén jelenik meg. A Windows biztonság értesítése pedig azt közölte,
   hogy az Intelligens alkalmazáskezelés blokkolta a fájlt, mert a Windows nem tudta megállapítani, ki adta ki, és nem olyan alkalmazás, amelyet a Windows ismer. Folytatási lehetőség nem volt,
-  és az `msiexec /i ... /qn` 1625-ös hibával (error 1625) tért vissza. Ez az üzenet a Windows Installer 1625-ös sztringje (string 1625); angol nyelvű Windowson ugyanez a
-  sztring így szól: "The system administrator has set policies to prevent this
-  installation." (a Windows Installer angol erőforrásaiból kiolvasva, a képernyőn nem látva).
+  és az `msiexec /i ... /qn` 1625-ös hibával (error 1625) tért vissza.
 - **A `.zip`-ből egy program lefutott.** A hordozható `.zip`-ből kicsomagolt `7zFM.exe`
   ugyanabban a tesztben normálisan elindult. Az, hogy a Windows engedi-e egy aláíratlan program futását,
   a fájlról alkotott saját megítélése, ezért a te gépeden ez más lehet.
 - Közvetlenül az Intelligens alkalmazáskezelés bekapcsolása után az `.msi` néhány percig települt, mielőtt blokkolni kezdték volna. Az okot nem találták meg, ezért a bekapcsolás utáni azonnali siker nem jelenti azt, hogy a telepítő engedélyezett.
 
-Tehát olyan gépen, ahol az Intelligens alkalmazáskezelés be van kapcsolva, **a telepítők nem telepíthetők**, és a `SHA256SUMS` ellenőrzése ezen nem változtat. Ezen az segít, ha a Windows biztonság alkalmazás Az Intelligens alkalmazáskezelés beállításai részében kikapcsolod az Intelligens alkalmazáskezelést (a tesztelt hagyományos kínai Windowson: Windows 安全性, 應用程式與瀏覽器控制, 智慧型應用程式控制設定).
+Tehát olyan gépen, ahol az Intelligens alkalmazáskezelés be van kapcsolva, **a telepítők nem telepíthetők**, és a `SHA256SUMS` ellenőrzése ezen nem változtat. Ezen az segít, ha a Windows biztonság > Alkalmazás- és böngészővezérlés > Az Intelligens alkalmazáskezelés beállításai területen kikapcsolod az Intelligens alkalmazáskezelést.
 A tesztben a **Ki** lehetőség választása azonnal, újraindítás nélkül érvénybe lépett, és a telepítők utána települtek. Ez az egész gépre vonatkozó beállítás, és az itt leírtak nem kérik, hogy megváltoztasd: ez a te döntésed, vagy felügyelt gépen a rendszergazdádé.
 
 Azt is érdemes előre tudni, visszakapcsolható-e. A Microsoft GYIK-ja szerint a friss Windows-frissítések lehetővé teszik az Intelligens alkalmazáskezelés újbóli bekapcsolását a Windows tiszta telepítése nélkül, így az ezeket nélkülöző verzión a kikapcsolás végleges lehet. Az itt tesztelt buildben a bekapcsolás lehetősége a kikapcsolás után is felkínálódott; ez tesztelési eredmény, nem ígéret a te verziódra.

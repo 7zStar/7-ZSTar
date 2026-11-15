@@ -1,4 +1,4 @@
-<!-- synced-with: README.md @ 8d159f1 -->
+<!-- synced-with: README.md @ 039715e -->
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../logo/wordmark-dark@3x.png">
   <img src="../logo/wordmark-light@3x.png" alt="7-ZSTar" width="230">
@@ -49,7 +49,7 @@ Per la maggior parte delle persone va bene l’`.msi` x64 per tutti gli utenti, 
 
 Ognuno è disponibile anche per x86 e arm64; scegli quello che corrisponde al tuo Windows. Su Windows a 64 bit i pacchetti x86 potrebbero non avere il menu contestuale, e le build arm64 non sono ancora state provate su hardware reale. 7-ZSTar si installa accanto al 7-Zip ufficiale senza influire su di esso.
 
-**La prima volta Windows potrebbe mostrare un avviso.** I file non sono firmati digitalmente, quindi SmartScreen può bloccarli («PC protetto da Windows»; potrebbe essere necessario espandere l’avviso per vedere «Esegui comunque»), e su Windows 11 con Controllo intelligente delle app attivato l’`.msi` viene bloccato del tutto. Ogni release ha un file `SHA256SUMS` con cui confrontare il download. [Le istruzioni di installazione](../install/INSTALL.it.md#pacchetti-non-firmati-smartscreen-e-controllo-intelligente-delle-app) spiegano come, e cosa fare con Controllo intelligente delle app.
+**La prima volta Windows potrebbe mostrare un avviso.** I file non sono firmati digitalmente, quindi SmartScreen può bloccarli («PC protetto da Windows»; potrebbe essere necessario fare clic su «Ulteriori informazioni» per vedere «Esegui comunque»), e su Windows 11 con Controllo intelligente delle app attivato l’`.msi` viene bloccato del tutto. Ogni release ha un file `SHA256SUMS` con cui confrontare il download. [Le istruzioni di installazione](../install/INSTALL.it.md#pacchetti-non-firmati-smartscreen-e-controllo-intelligente-delle-app) spiegano come, e cosa fare con Controllo intelligente delle app.
 
 **Il menu al primo livello:** su Windows 11, l’`.msi` per tutti gli utenti aggiunge un piccolo pacchetto firmato con un certificato autofirmato e considera attendibile quel certificato; è ciò che Windows richiede per il primo livello. La disinstallazione rimuove entrambi. Se preferisci non farlo, installa con `msiexec /i 7-ZSTar-<version>-<arch>.msi SPARSE=0`. Il pacchetto viene registrato per l’account che esegue l’installer; gli altri account lo registrano separatamente.
 

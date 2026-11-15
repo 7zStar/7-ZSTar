@@ -1,4 +1,4 @@
-<!-- synced-with: README.md @ 8d159f1 -->
+<!-- synced-with: README.md @ 039715e -->
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../logo/wordmark-dark@3x.png">
   <img src="../logo/wordmark-light@3x.png" alt="7-ZSTar" width="230">
@@ -49,7 +49,7 @@ La plupart des gens veulent le `.msi` x64 pour tous les utilisateurs, disponible
 
 Chacun existe aussi en x86 et en arm64 ; choisissez celui qui correspond à votre Windows. Sous Windows 64 bits, les packages x86 peuvent n’avoir aucun menu contextuel, et les builds arm64 n’ont pas encore été essayés sur du matériel réel. 7-ZSTar s’installe à côté du 7-Zip officiel, sans l’affecter.
 
-**Windows peut afficher un avertissement la première fois.** Les fichiers ne sont pas signés (signature de code) ; SmartScreen peut donc les bloquer (« Windows a protégé votre ordinateur » ; il peut falloir développer l’avertissement pour voir *Exécuter quand même*), et sous Windows 11 avec Contrôle intelligent des applications activé, le `.msi` est purement et simplement bloqué. Chaque version comprend un fichier `SHA256SUMS` qui permet de vérifier votre téléchargement. [Le guide d’installation](../install/INSTALL.fr.md#packages-non-signés-smartscreen-et-contrôle-intelligent-des-applications) explique comment faire, et quoi faire à propos de Contrôle intelligent des applications.
+**Windows peut afficher un avertissement la première fois.** Les fichiers ne sont pas signés (signature de code) ; SmartScreen peut donc les bloquer (« Windows a protégé votre ordinateur » ; il peut falloir cliquer sur *Informations complémentaires* pour voir *Exécuter quand même*), et sous Windows 11 avec Contrôle intelligent des applications activé, le `.msi` est purement et simplement bloqué. Chaque version comprend un fichier `SHA256SUMS` qui permet de vérifier votre téléchargement. [Le guide d’installation](../install/INSTALL.fr.md#packages-non-signés-smartscreen-et-contrôle-intelligent-des-applications) explique comment faire, et quoi faire à propos de Contrôle intelligent des applications.
 
 **À propos du menu au premier niveau :** sous Windows 11, le `.msi` pour tous les utilisateurs ajoute un petit package signé avec un certificat auto-signé et approuve ce certificat ; c’est ce que Windows exige pour le premier niveau. La désinstallation retire les deux. Si vous préférez éviter cela, installez avec `msiexec /i 7-ZSTar-<version>-<arch>.msi SPARSE=0`. Le package est enregistré pour le compte qui exécute le programme d’installation ; les autres comptes l’enregistrent séparément.
 
